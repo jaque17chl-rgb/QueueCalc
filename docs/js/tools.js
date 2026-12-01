@@ -27,6 +27,9 @@ function parseFloatStrict(value) {
   if(/^(\-|\+)?([0-9]+(\.[0-9]+)?|Infinity)$/
     .test(value))
     return Number(value);
+  /* Mejora: aceptar fracciones como 1/60 (tiempo medio = 1/tasa) */
+  const frac=value.match(/^([0-9]+(\.[0-9]+)?)\s*\/\s*([0-9]+(\.[0-9]+)?)$/);
+  if (frac!=null && Number(frac[3])!=0) return Number(frac[1])/Number(frac[3]);
 return NaN;
 }
 

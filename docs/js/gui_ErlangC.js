@@ -27,30 +27,30 @@ const tilesErlangC=new TilesBuilder('ErlangC');
 const tilesErlangC2=new TilesBuilder('ErlangC2');
 
 tilesErlangC.add(
-  language.model.inputInterArrivalTimeMean,
-  "E[I]",
+  language.model.inputArrivalRate,
+  "&lambda;",
   "EI",
-  100,
+  60,
   5,
-  150,
+  80,
   language.model.invalidPositiveFloat,
   language.model.invalidPositiveFloat,
-  language.model.inputInterArrivalTimeMeanInfo1,
-  language.model.inputInterArrivalTimeMeanInfo2,
+  language.model.inputArrivalRateInfo1,
+  language.model.inputArrivalRateInfo2,
   "PositiveFloat"
 );
 
 tilesErlangC.add(
-  language.model.inputServiceTimeMean,
-  "E[S]",
+  language.model.inputServiceRate,
+  "&mu;",
   "ES",
-  400,
-  5,
-  200,
+  66,
+  1,
+  70,
   language.model.invalidPositiveFloat,
   language.model.invalidPositiveFloat,
-  language.model.inputServiceTimeMeanInfo1,
-  language.model.inputServiceTimeMeanInfo2,
+  language.model.inputServiceRateInfo1,
+  language.model.inputServiceRateInfo2,
   "PositiveFloat"
 );
 
@@ -140,6 +140,20 @@ tilesErlangC2.add(
 );
 
 /**
+ * Mejora: los campos de entrada son tasas (lambda, mu).
+ * Convierte las tasas en tiempos medios E[I]=1/lambda y E[S]=1/mu,
+ * que es lo que usan internamente las formulas originales.
+ * @param {Array} input Input values [lambda, mu, ...]
+ * @returns {Array} Input values [E[I], E[S], ...]
+ */
+function ratesToTimes(input) {
+  const values=input.slice();
+  values[0]=1/values[0];
+  values[1]=1/values[1];
+  return values;
+}
+
+/**
  * Calculates the Erlang C formula results for an individual set of input parameters.
  * @param {Object} input Input values
  * @returns {Object} Results
@@ -202,8 +216,8 @@ function calcErlangCTable(mode) {
 
   let table=new Table(language.GUI.formulaErlangCLong+" - "+language.GUI.results);
 
-  table.addHeading('E[I]',language.model.inputInterArrivalTimeMean);
-  table.addHeading('E[S]',language.model.inputServiceTimeMean);
+  table.addHeading('&lambda;',language.model.inputArrivalRate);
+  table.addHeading('&mu;',language.model.inputServiceRate);
   table.addHeading('c',language.model.inputNumberOfOperators);
   table.addHeading('t',language.model.inputServiceLevelSeconds);
   table.addHeading('a',language.statistics.Workload);
@@ -218,9 +232,9 @@ function calcErlangCTable(mode) {
   table.addHeading('P(W&le;t)',language.model.inputServiceLevel);
 
   table.calc(input,function(table,input) {
-    const data=calcErlangC(input);
-    table.addCol(data.EI);
-    table.addCol(data.ES);
+    const data=calcErlangC(ratesToTimes(input));
+    table.addCol(1/data.EI);
+    table.addCol(1/data.ES);
     table.addCol(data.c);
     table.addCol(data.t);
     table.addCol(data.a);
@@ -264,7 +278,7 @@ function distributionButton(data, display, buttonTitle) {
 function updateErlangCValues() {
   const input=tilesErlangC.valuesValues;
   if (input==null) return;
-  const data=calcErlangC(input);
+  const data=calcErlangC(ratesToTimes(input));
 
   let result='';
   result+="<h4 class='h5'>"+language.statistics.headingInputParameters+"</h4>\n";

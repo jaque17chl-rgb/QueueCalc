@@ -218,6 +218,12 @@ lang.model.inputInterArrivalBatchSizeInfo2="Eine Ankunfts-Batch-Größe von 2 un
 lang.model.inputServiceTimeMean="Mittlere Bediendauer";
 lang.model.inputServiceTimeMeanInfo1="";
 lang.model.inputServiceTimeMeanInfo2="In der Warteschlangentheorie wird statt der mittleren Bediendauer E[S] auch häufig die <b>Bedienrate &mu;</b> verwendet. Die Bedienrate ist der Kehrwert der mittleren Bediendauer, d.h. es gilt &mu;=1/E[S].",
+lang.model.inputArrivalRate="Ankunftsrate &lambda;";
+lang.model.inputArrivalRateInfo1="Mittlere Anzahl an Kunden, die pro Zeiteinheit eintreffen (Ankunftsrate &lambda;).";
+lang.model.inputArrivalRateInfo2="Die mittlere Zwischenankunftszeit wird intern als E[I]=1/&lambda; berechnet.";
+lang.model.inputServiceRate="Bedienrate &mu;";
+lang.model.inputServiceRateInfo1="Mittlere Anzahl an Kunden, die ein Bediener pro Zeiteinheit bedienen kann (Bedienrate &mu;).";
+lang.model.inputServiceRateInfo2="Die mittlere Bediendauer wird intern als E[S]=1/&mu; berechnet.";
 lang.model.inputServiceTimeCV="Variationskoeffizient der Bediendauern";
 lang.model.inputServiceTimeCVInfo1="Der Variationskoeffizient steuert die Streuung der Bedienzeiten an. Ein Variationskoeffizient von 0 bedeutet, dass die Bediendauern alle dieselbe Länge aufweisen. Ein Variationskoeffizient von 1 entspricht einer Streuung gemäß der Exponentialverteilung.";
 lang.model.inputServiceTimeCVInfo2="";
@@ -1018,6 +1024,12 @@ lang.model.inputInterArrivalBatchSizeInfo2="An arrival batch size of 2 and a mea
 lang.model.inputServiceTimeMean="Mean service time";
 lang.model.inputServiceTimeMeanInfo1="";
 lang.model.inputServiceTimeMeanInfo2="In queueing theory, instead of the mean service time E[S], the <b>service rate &mu;</b> is also frequently used. The service rate is the reciprocal of the mean service time, i.e. &mu;=1/E[S].",
+lang.model.inputArrivalRate="Arrival rate &lambda;";
+lang.model.inputArrivalRateInfo1="Average number of customers arriving per time unit (arrival rate &lambda;).";
+lang.model.inputArrivalRateInfo2="The mean inter-arrival time is calculated internally as E[I]=1/&lambda;.";
+lang.model.inputServiceRate="Service rate &mu;";
+lang.model.inputServiceRateInfo1="Average number of customers one operator can serve per time unit (service rate &mu;).";
+lang.model.inputServiceRateInfo2="The mean service time is calculated internally as E[S]=1/&mu;.";
 lang.model.inputServiceTimeCV="Coefficient of variation of the service times";
 lang.model.inputServiceTimeCVInfo1="The coefficient of variation controls the variation of the service times. A coefficient of variation of 0 means that the service times all have the same length. A coefficient of variation of 1 corresponds to a variation according to the exponential distribution.";
 lang.model.inputServiceTimeCVInfo2="";
