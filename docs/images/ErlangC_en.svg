@@ -82,7 +82,7 @@
   <g class="TextShape">
    <g id="id4">
     <rect class="BoundingBox" stroke="none" fill="none" x="1550" y="5100" width="2701" height="1001"/>
-    <text class="SVGTextShape"><tspan class="TextParagraph" font-family="Calibri, sans-serif" font-size="564px" font-weight="400"><tspan class="TextPosition" x="2043" y="5797"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">Arrivals</tspan></tspan></tspan></text>
+    <text class="SVGTextShape"><tspan class="TextParagraph" font-family="Calibri, sans-serif" font-size="564px" font-weight="400"><tspan class="TextPosition" x="2043" y="5797"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">Llegadas</tspan></tspan></tspan></text>
    </g>
   </g>
   <g class="Group">
@@ -179,7 +179,7 @@
    <g class="TextShape">
     <g id="id13">
      <rect class="BoundingBox" stroke="none" fill="none" x="11000" y="4650" width="3401" height="3401"/>
-     <text class="SVGTextShape"><tspan class="TextParagraph" font-family="Calibri, sans-serif" font-size="564px" font-weight="400"><tspan class="TextPosition" x="11542" y="6210"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">Service by</tspan></tspan><tspan class="TextPosition" x="11415" y="6885"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">c operators</tspan></tspan></tspan></text>
+     <text class="SVGTextShape"><tspan class="TextParagraph" font-family="Calibri, sans-serif" font-size="564px" font-weight="400"><tspan class="TextPosition" x="11542" y="6210"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">Servicio con</tspan></tspan><tspan class="TextPosition" x="11415" y="6885"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">s servidores</tspan></tspan></tspan></text>
     </g>
    </g>
   </g>
@@ -193,13 +193,13 @@
   <g class="TextShape">
    <g id="id15">
     <rect class="BoundingBox" stroke="none" fill="none" x="1000" y="7555" width="6301" height="1292"/>
-    <text class="SVGTextShape"><tspan class="TextParagraph" font-family="Calibri, sans-serif" font-size="423px" font-weight="400"><tspan class="TextPosition" x="2795" y="8160"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">Arrival rate </tspan><tspan font-family="Symbol" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">l</tspan><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre"> or</tspan></tspan><tspan class="TextPosition" x="1644" y="8668"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">average inter-arrival time E[I]</tspan></tspan></tspan></text>
+    <text class="SVGTextShape"><tspan class="TextParagraph" font-family="Calibri, sans-serif" font-size="423px" font-weight="400"><tspan class="TextPosition" x="2795" y="8160"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">Tasa de llegada </tspan><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">λ</tspan><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre"></tspan></tspan><tspan class="TextPosition" x="1644" y="8668"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">(clientes por unidad de tiempo)</tspan></tspan></tspan></text>
    </g>
   </g>
   <g class="TextShape">
    <g id="id16">
     <rect class="BoundingBox" stroke="none" fill="none" x="9550" y="8055" width="6301" height="1292"/>
-    <text class="SVGTextShape"><tspan class="TextParagraph" font-family="Calibri, sans-serif" font-size="423px" font-weight="400"><tspan class="TextPosition" x="11284" y="8660"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">Service rate </tspan><tspan font-family="Symbol" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">m</tspan><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre"> or</tspan></tspan><tspan class="TextPosition" x="10554" y="9168"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">average service time E[S]</tspan></tspan></tspan></text>
+    <text class="SVGTextShape"><tspan class="TextParagraph" font-family="Calibri, sans-serif" font-size="423px" font-weight="400"><tspan class="TextPosition" x="11284" y="8660"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">Tasa de servicio </tspan><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">μ</tspan><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre"></tspan></tspan><tspan class="TextPosition" x="10554" y="9168"><tspan fill="rgb(0,0,0)" stroke="none" style="white-space: pre">(clientes por unidad de tiempo)</tspan></tspan></tspan></text>
    </g>
   </g>
  </g>
