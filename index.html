@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <!--
+  Copyright 2023 Alexander Herzog
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+  <title>Calculadora de colas</title>
+  <meta name="description" content="Calculation of the performance indicators of Erlang-C and Allen-Cunneen queue models">
+  <meta name="keywords" content="Queueing theory, Erlang">
+  <!-- Begin of language independent part -->
+  <meta name="author" content="Alexander Herzog">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; default-src 'none'; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:;">
+  <link rel="canonical" href="https://a-herzog.github.io/QueueCalc/index.html"/>
+  <meta property="og:title" content="Queue calculator"/>
+  <meta property="og:description" content="Calculation of the performance indicators of Erlang-C and Allen-Cunneen queue models"/>
+  <meta property="og:url" content="https://a-herzog.github.io/QueueCalc/index.html"/>
+  <meta property="og:type" content="website"/>
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Queue calculator"/>
+  <meta name="twitter:description" content="Calculation of the performance indicators of Erlang-C and Allen-Cunneen queue models"/>
+  <link href="./libs/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" rel="stylesheet">
+  <link href="./libs/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" rel="stylesheet" media="none" onload="if(media!='all')media='all'">
+  <link href="./css/index.css" rel="stylesheet" media="none" onload="if(media!='all')media='all'">
+  <script defer src="./libs/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"></script>
+  <script>const isDesktopApp=false;</script>
+</head>
+
+<body>
+<div id="infoLoading">Cargando...<noscript><br><span style='color: red;'>Esta aplicaci&oacute;n necesita Javascript.</span></noscript></div>
+<div id="mainContent" style="display: none;">
+
+
+
+<!-- Menu -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top" id="navbar_main">
+  <div class="container-fluid">
+  <span class="navbar-brand mb-0 h1">
+    <span class="logospan"><img src="data:image/webp;base64,UklGRoQDAABXRUJQVlA4WAoAAAAYAAAAIwAAIwAAVlA4TIgCAAAvI8AIENVIoq3t2Bbbtm3bNrNt27Zt27Zt27Y1d709bxpfw2y7D8N/rSe7oMYCgFB53xUYwV3moLpD5Yju0Eju0v6R3BIjMADZrRHdA261bc+SikNnfjsXoKP9rd4RTN8ELgAb/BMwgRNkneCrsKX6lyD/nfmaAFwjLqlexp0qN9226x6wt7JsqXdL/1bVqXf2jmWdjq6h9Ez6RYP+1/OccjSgNvNsJfkuXZMiC0S/aD0pMdPyAWwoyvyrjC8ZXSGve0/ol8A/mwsRZwHgRDx7tMuakXkb+cQjYp+eptlRayzA8orySeYMkW/u57sGvQmWD+fc3xD/kGrPR7Ddp2nJ/Vx9eATWN+e+5l2vbXoSV8sDso9sIJvICfKEZGe3aQMPWfDAHgf8yEUXD4c0LIx1kdqnHKH0YAFzaM5/ZWrpJzgF0EG6ooM+VAYJKNVGFHUoVUQMXagWnjRxmZ77/c1x3rYWZuSnpzFQQ9qQzV0FhROtV9RxOGW0d19xOCX0tnQ0q6Bk0drhTxDzzU4anu+4mOjDkiyWOzVIfisggPSWkirQQNozG6CBpRtrFcTL64JMMX+BCx50MNn6SXGFzK98gHFqmrFekFkKs34kUU6QiJZ2VDdiFuTyTUpBxBETwUxfBkPksx6TvTNrpibwnciv2jArTFWmCzLqrFWZrLE0Z2S4O+WIiB2cAMt+mgv1NnXw6acb5BzJbwWsBSypuD9B35QK24mgCKXS/kQR01MhOxNW8CqL/nBkeb5NoaWrz7fbVGCLcXe1pnrxfdUpjqZZ+PCzNS20aWQKOVStxdtUrDUH8ZNimNJTnx2OJd/4+emmW66cNCQHHHPaTDgIGaEhfEQnccQRrr5FWElG1gAAAElJKgAIAAAABgASAQMAAQAAAAEAAAAaAQUAAQAAAFYAAAAbAQUAAQAAAF4AAAAoAQMAAQAAAAIAAAAxAQIAEAAAAGYAAABphwQAAQAAAHYAAAAAAAAAYAAAAAEAAABgAAAAAQAAAHBhaW50Lm5ldCA1LjAuMgAFAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAKgBAABAAAAJAAAAAOgBAABAAAAJAAAAAWgBAABAAAAuAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAAA=" width="24" height="24" alt="Logo"></span>
+    <span id="brandName"></span>
+  </span>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav me-auto nav-pills nav" role="tablist" id="mainNavBar">
+      <li class="nav-item" role="presentation"><a class="nav-link bi-house-door" data-bs-toggle="tab" href="#Home" data-bs-target="#Home" id="menuHome" role="tab"></a></li>
+      <li class="nav-item" role="presentation"><a class="nav-link bi-caret-right-square" data-bs-toggle="tab" href="#Simulation" data-bs-target="#Simulation" id="menuSimulation" role="tab"></a></li>
+      <li class="nav-item dropdown" role="tab">
+        <a class="nav-link dropdown-toggle bi-question-circle" href="#" id="menuHelp" data-bs-toggle="dropdown" aria-expanded="false"></a>
+        <ul class="dropdown-menu dropdown-menu-dark bg-primary" aria-labelledby="menuHelp">
+          <li role="tab"><a class="dropdown-item" data-bs-toggle="tab" href="#QueueingTheory" data-bs-target="#QueueingTheory" id="menuHelpQueueingTheory"></a></li>
+          <li role="tab"><a class="dropdown-item" data-bs-toggle="tab" href="#Glossary" data-bs-target="#Glossary" id="menuHelpGlossary"></a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li role="tab"><a class="dropdown-item bi-file-earmark-pdf" onclick="document.getElementById('downloadDocErlangC').click();" style="cursor: pointer;" id="menuHelpErlangC"></a></li>
+          <li role="tab"><a class="dropdown-item bi-file-earmark-pdf" onclick="document.getElementById('downloadDocShorterQueue').click();" style="cursor: pointer;" id="menuHelpShorterQueue"></a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li role="tab"><a class="dropdown-item bi-book" href="https://link.springer.com/book/10.1007/978-3-658-34668-3" target="_blank" id="menuHelpTextbook"></a></li>
+        </ul>
+      </li>
+    </ul>
+    <ul class="navbar-nav" role="tablist" id="mainNavBarRight">
+      <li class="nav-item dropdown" role="tab">
+        <a class="nav-link dropdown-toggle bi-globe" href="#" id="menuLanguageMode" data-bs-toggle="dropdown" aria-expanded="false">&nbsp;</a>
+        <ul class="dropdown-menu dropdown-menu-dark bg-primary dropdown-menu-end" role="tablist" aria-labelledby="menuLanguageMode">
+          <li role="tab"><a class="dropdown-item" id="menuLanguageModeEn" href="?" onclick="localStorage.setItem('selectedLanguage','default')"></a></li>
+          <li role="tab"><a class="dropdown-item" id="menuLanguageModeDe" href="?" onclick="localStorage.setItem('selectedLanguage','de')"></a></li>
+        </ul>
+      </li>
+      <li class="nav-item dropdown" role="tab">
+        <a class="nav-link dropdown-toggle bi-sun" href="#" id="menuColorMode" data-bs-toggle="dropdown" aria-expanded="false">&nbsp;</a>
+        <ul class="dropdown-menu dropdown-menu-dark bg-primary dropdown-menu-end" role="tablist" aria-labelledby="menuColorMode">
+          <li role="tab"><a class="dropdown-item" id="menuColorModeLight" href="?" onclick="localStorage.setItem('selectedColorMode','light')"></a></li>
+          <li role="tab"><a class="dropdown-item" id="menuColorModeDark" href="?" onclick="localStorage.setItem('selectedColorMode','dark')"></a></li>
+          <li role="tab"><a class="dropdown-item" id="menuColorModeSystemDefault" href="?" onclick="localStorage.removeItem('selectedColorMode')"></a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  </div>
+</nav>
+
+
+
+<!-- Content -->
+
+<main>
+<div class="container tab-content">
+</div>
+</main>
+
+
+
+<!-- Footer -->
+
+<footer class="page-footer font-small bg-light">
+<div class="container-fluid text-center text-md-left">
+<div class="row">
+
+<div class="col-md-4 mt-md-0 mt-4">
+<h3 class="h5 text-uppercase" id="footerQueueCalc">&nbsp;</h3>
+<ul class="list-unstyled">
+  <li>&copy; <a href="https://github.com/A-Herzog" target="_blank">Alexander Herzog</a></li>
+  <li>
+    <a href="https://github.com/A-Herzog/QueueCalc" target="_blank" class="bi-github"> GitHub</a>
+    <span id="PrivacyInfo1">,
+    <a href="https://aka.ms/impressum" target="_blank" id="footerQueueCalcImprint"></a>,
+    <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" target="_blank" id="footerQueueCalcPrivacy"></a>
+    </span>
+  </li>
+  <li><a target="_blank" id="footerQueueCalcHomeLink" href=""></a></li>
+</ul>
+</div>
+
+<div class="col-md-4 mb-md-0 mb-4" id="PrivacyInfo2">
+<h3 class="h5 text-uppercase" id="footerPrivacyTitle">&nbsp;</h3>
+<div class="small" id="footerPrivacyInfo"></div>
+</div>
+
+<div class="col-md-4 mb-md-0 mb-4">
+<h3 class="h5 text-uppercase" id="footerSimulators">&nbsp;</h3>
+<ul class="list-unstyled">
+  <li><a href="https://a-herzog.github.io/Warteschlangensimulator" target="_blank">Warteschlangensimulator</a></li>
+  <li><a href="https://a-herzog.github.io/MiniWarteschlangensimulator" target="_blank">Mini Warteschlangensimulator (Webapp)</a></li>
+  <li><a href="https://github.com/A-Herzog/Callcenter-Simulator" target="_blank">Callcenter Simulator</a></li>
+  <li><a href="https://github.com/A-Herzog/Mini-Callcenter-Simulator" target="_blank">Mini Callcenter Simulator</a></li>
+  <li><a href="https://a-herzog.github.io/MiniSimulator" target="_blank">Mini Simulator (Webapp)</a></li>
+</ul>
+</div>
+
+</div>
+</div>
+</footer>
+
+
+
+</div>
+
+
+
+<!-- Init -->
+
+<script src="./index.js" type="module"></script>
+
+</body>
+</html>
