@@ -18,7 +18,7 @@ export {tilesPC};
 
 import {TilesBuilder, Table} from './tools_gui.js';
 import {language} from './Language.js';
-import {notacionInge} from './tools.js';
+import {notacionInge, estabilidad, marcarMinimos} from './tools.js';
 
 /**
  * Input tiles for the Pollaczek-Chintschin formula
@@ -30,8 +30,8 @@ tilesPC.add(
   "&lambda;",
   "EI",
   60,
-  5,
-  80,
+  1,
+  65,
   language.model.invalidPositiveFloat,
   language.model.invalidPositiveFloat,
   language.model.inputArrivalRateInfo1,
@@ -65,6 +65,39 @@ tilesPC.add(
   language.model.inputServiceTimeCVInfo1,
   language.model.inputServiceTimeCVInfo2,
   "NotNegativeFloat"
+);
+
+/* Mejora: costos opcionales */
+tilesPC.add(
+  "Costo por servidor (opcional)",
+  "Cs",
+  "Cs",
+  "",
+  1,
+  "",
+  language.model.invalidNotNegativeFloat,
+  language.model.invalidNotNegativeFloat,
+  "Costo de un servidor por unidad de tiempo (en la misma unidad de tiempo que &lambda; y &mu;, por ejemplo $ por hora). Si se llenan Cs y Cw se calcula el costo total.",
+  "",
+  "NotNegativeFloat",
+  true,
+  false
+);
+
+tilesPC.add(
+  "Costo de espera por cliente (opcional)",
+  "Cw",
+  "Cw",
+  "",
+  1,
+  "",
+  language.model.invalidNotNegativeFloat,
+  language.model.invalidNotNegativeFloat,
+  "Costo de tener un cliente esperando por unidad de tiempo (por ejemplo $ por hora). CT = s&middot;Cs + L&middot;Cw (y tambi&eacute;n con Lq).",
+  "",
+  "NotNegativeFloat",
+  true,
+  false
 );
 
 /**
@@ -140,20 +173,28 @@ function calcPCTable(mode) {
   table.addHeading('&lambda;','Tasa de llegada (clientes por unidad de tiempo)');
   table.addHeading('&mu;','Tasa de servicio (clientes por unidad de tiempo)');
   table.addHeading('CV','Coeficiente de variaci&oacute;n del servicio CV = &sigma;&middot;&mu; (0 = M/D/1)');
+  table.addHeading('&iquest;Estable?','Condici&oacute;n de estabilidad &lambda; &lt; &mu;');
   table.addHeading('&rho;','Intensidad de tr&aacute;fico &rho; = &lambda;/&mu;');
   table.addHeading('U','Factor de utilizaci&oacute;n U = &lambda;/&mu;');
   table.addHeading('Po','Probabilidad de que el sistema est&eacute; vac&iacute;o Po = 1 &minus; &rho;');
-  table.addHeading('Lq','N&uacute;mero promedio de clientes en la cola');
-  table.addHeading('L','N&uacute;mero promedio de clientes en el sistema');
-  table.addHeading('Wq','Tiempo promedio de espera en la cola');
-  table.addHeading('W','Tiempo promedio en el sistema');
+  table.addHeading('Lq','N&uacute;mero promedio de clientes en la cola (clientes)');
+  table.addHeading('L','N&uacute;mero promedio de clientes en el sistema (clientes)');
+  table.addHeading('Wq','Tiempo promedio de espera en la cola (en la unidad de tiempo de &lambda; y &mu;: si &lambda; es por hora, en horas)');
+  table.addHeading('W','Tiempo promedio en el sistema (en la unidad de tiempo de &lambda; y &mu;)');
   table.addHeading('Pw','Probabilidad de que el cliente tenga que esperar Pw = &rho;');
+  const conCostos=(input[3]!=null && input[4]!=null && typeof(input[3])!='object' && typeof(input[4])!='object');
+  if (conCostos) {
+    table.addHeading('CT (con L)','Costo total CT = Cs + L&middot;Cw (costo de espera de los clientes en el sistema)');
+    table.addHeading('CT (con Lq)','Costo total CT = Cs + Lq&middot;Cw (costo de espera solo de los clientes en la cola)');
+  }
+  const costos=[];
 
   table.calc(input,function(table,input) {
     const data=calcPC(ratesToTimes(input));
     table.addCol(1/data.EI);
     table.addCol(1/data.ES);
     table.addCol(data.CVS);
+    table.addCol(estabilidad(1/data.EI,1/data.ES));
     table.addCol(data.a);
     table.addCol(data.rho);
     if (data.rho<1) {
@@ -163,8 +204,16 @@ function calcPCTable(mode) {
       table.addCol(data.EW);
       table.addCol(data.EV);
       table.addCol(data.rho);
+      if (conCostos) {
+        const ctL=input[3]+data.EN*input[4];
+        const ctLq=input[3]+data.ENQ*input[4];
+        table.addCol(ctL);
+        table.addCol(ctLq);
+        costos.push({fila: table.rows.length, ctL: ctL, ctLq: ctLq, col: 12});
+      }
     }
   });
+  if (conCostos) marcarMinimos(table,costos);
 
   return table;
 }
@@ -210,7 +259,7 @@ function updatePCValues() {
 
   /* Mejora: se muestran primero los resultados con la notacion del curso;
      los resultados originales (en ingles) ya no se muestran. */
-  document.getElementById('PCValues_results').innerHTML=notacionInge(data,'MG1');
+  document.getElementById('PCValues_results').innerHTML=notacionInge(data,'MG1',{Cs: input[3], Cw: input[4]});
 }
 
 /* Table */
@@ -258,12 +307,12 @@ function updatePCDiagram() {
   }
 
   const ySetup=[
-    {columnIndex: 8, color: 'red', mode: 'time'}, /* Wq */
-    {columnIndex: 9, color: 'green', mode: 'time'}, /* W */
-    {columnIndex: 6, color: 'orange', mode: 'number'}, /* Lq */
-    {columnIndex: 7, color: 'blue', mode: 'number'}, /* L */
-    {columnIndex: 4, color: 'gray', mode: 'percent'}, /* U */
-    {columnIndex: 5, color: 'lightgray', mode: 'percent'} /* Po */
+    {columnIndex: 9, color: 'red', mode: 'time'}, /* Wq */
+    {columnIndex: 10, color: 'green', mode: 'time'}, /* W */
+    {columnIndex: 7, color: 'orange', mode: 'number'}, /* Lq */
+    {columnIndex: 8, color: 'blue', mode: 'number'}, /* L */
+    {columnIndex: 5, color: 'gray', mode: 'percent'}, /* U */
+    {columnIndex: 6, color: 'lightgray', mode: 'percent'} /* Po */
   ];
 
   table.diagram('PCDiagram_results',table.xValuesCol,xAxisTitle,ySetup);

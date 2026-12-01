@@ -814,6 +814,9 @@ class TilesBuilder {
    * @returns {Number} Returns the number or null, if the value in the input element is invalid
    */
   #loadValue(id, format) {
+    /* Correccion: un campo vacio no se marca en rojo aqui; si el dato es obligatorio, quien llama lo marca como invalido */
+    const element=document.getElementById(id);
+    if (element!=null && element.value.trim()=='') {setValid(id,true); return null;}
     if (format=='PositiveFloat') return getPositiveFloat(id);
     if (format=='NotNegativeFloat') return getNotNegativeFloat(id);
     if (format=='PositiveInt') return getPositiveInt(id);
@@ -1278,6 +1281,11 @@ class Table {
     s=s.replaceAll("&le;","<=");
     s=s.replaceAll("&gt;",">");
     s=s.replaceAll("&rho;","rho");
+    /* Mejora: convertir el resto de entidades HTML (lambda, mu, acentos...) en caracteres normales al copiar/guardar */
+    if (typeof(document)!='undefined' && s.indexOf('&')>=0) {const el=document.createElement('textarea'); el.innerHTML=s; s=el.value;}
+    /* Solo caracteres Latin-1 (la copia usa btoa) */
+    s=s.replaceAll("\u03BB","lambda").replaceAll("\u03BC","mu").replaceAll("\u03C1","rho").replaceAll("\u03C3","sigma").replaceAll("\u00B7","*").replaceAll("\u2265",">=").replaceAll("\u2264","<=").replaceAll("\u2212","-").replaceAll("\u2190","<-");
+    s=s.replace(/[^\x00-\xFF]/g,"?");
     return s;
   }
 
@@ -1291,8 +1299,8 @@ class Table {
     for (let i=0;i<this.rows.length;i++) {
       table+="\n";
       const row=this.rows[i];
-      table+=row[0];
-      for (let j=1;j<row.length;j++) table+="\t"+row[j];
+      table+=this.#removeSpecialChars(String(row[0]));
+      for (let j=1;j<row.length;j++) table+="\t"+this.#removeSpecialChars(String(row[j]));
     }
     return table;
   }

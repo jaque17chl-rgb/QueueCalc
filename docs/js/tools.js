@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-export {parseFloatStrict, getFloat, getFloatFromString, getPositiveFloat, getNotNegativeFloat, getInt, getPositiveInt, getNotNegativeInt, isVariabel, factorial, powerFactorial, binom, setValid, notacionInge}
+export {parseFloatStrict, getFloat, getFloatFromString, getPositiveFloat, getNotNegativeFloat, getInt, getPositiveInt, getNotNegativeInt, isVariabel, factorial, powerFactorial, binom, setValid, notacionInge, estabilidad, marcarMinimos}
 
 /**
  * Converts a string to a floating point number.
@@ -234,13 +234,14 @@ function binom(n,k) {
  * @param {String} tipo "MMs" (Erlang-C) o "MG1" (Pollaczek-Chintschin)
  * @returns {String} Codigo HTML con el boton y el recuadro
  */
-function notacionInge(data, tipo) {
+function notacionInge(data, tipo, costos) {
   const f=x=>(x==null || isNaN(x))?"-":x.toLocaleString(undefined,{maximumFractionDigits:4});
   const lambda=1/data.EI;
   const mu=1/data.ES;
   const s=(tipo=="MG1")?1:data.c;
   const id="ingeBox_"+tipo;
   window["qcData_"+tipo]=data; /* se guarda para poder recalcular al cambiar la unidad */
+  window["qcCostos_"+tipo]=costos;
 
   /* Unidad de tiempo de lambda y mu */
   const unidades={
@@ -279,15 +280,23 @@ function notacionInge(data, tipo) {
     if (tipo=="MG1") filas.push(["Probabilidad de que el cliente tenga que esperar","Pw = &rho;",prob(data.rho)]);
     else filas.push(["Probabilidad de que el cliente tenga que esperar","Pw",prob(data.PWgt0)]);
     filas.push(["Factor de utilizaci&oacute;n","U = &lambda; / (s&middot;&mu;)",prob(data.rho)]);
+    if (costos!=null && costos.Cs!=null && costos.Cw!=null) {
+      const dinero=x=>"$ "+f(x)+" por "+u.por;
+      filas.push(["<b>Costos</b> (Cs = "+f(costos.Cs)+", Cw = "+f(costos.Cw)+" por "+u.por+")","",""]);
+      filas.push(["Costo de los servidores","s &middot; Cs",dinero(s*costos.Cs)]);
+      filas.push(["Costo de espera (clientes en el sistema)","L &middot; Cw",dinero(data.EN*costos.Cw)]);
+      filas.push(["<b>Costo total</b>","CT = s&middot;Cs + L&middot;Cw",dinero(s*costos.Cs+data.EN*costos.Cw)]);
+      filas.push(["Costo total si la espera se cobra solo en la cola","CT = s&middot;Cs + Lq&middot;Cw",dinero(s*costos.Cs+data.ENQ*costos.Cw)]);
+    }
   }
 
-  const visible=(window.qcInge===true);
+  const visible=(window["qcInge_"+tipo]===true);
   let html="<div id=\"ingeWrap_"+tipo+"\" class=\"notranslate\" translate=\"no\" lang=\"es\">"; /* evita que el traductor del navegador cambie Po, Pw, etc. */
-  html+="<p><button type=\"button\" class=\"btn btn-success my-1\" onclick=\"window.qcInge=!window.qcInge; document.getElementById('"+id+"').style.display=window.qcInge?'block':'none';\">Resultados</button></p>\n";
+  html+="<p><button type=\"button\" class=\"btn btn-success my-1\" onclick=\"window.qcInge_"+tipo+"=!window.qcInge_"+tipo+"; document.getElementById('"+id+"').style.display=window.qcInge_"+tipo+"?'block':'none';\">Resultados</button></p>\n";
   html+="<div id=\""+id+"\" class=\"border rounded p-3 mb-3\" style=\"display: "+(visible?"block":"none")+";\">\n";
 
   html+="<p><label for=\"ingeUnidad_"+tipo+"\">Unidad de tiempo de &lambda; y &mu;:</label> ";
-  html+="<select id=\"ingeUnidad_"+tipo+"\" class=\"form-select form-select-sm d-inline-block w-auto\" onchange=\"window.qcUnidad=this.value; document.getElementById('ingeWrap_"+tipo+"').outerHTML=window.qcNotacionInge(window.qcData_"+tipo+",'"+tipo+"');\">";
+  html+="<select id=\"ingeUnidad_"+tipo+"\" class=\"form-select form-select-sm d-inline-block w-auto\" onchange=\"window.qcUnidad=this.value; document.getElementById('ingeWrap_"+tipo+"').outerHTML=window.qcNotacionInge(window.qcData_"+tipo+",'"+tipo+"',window.qcCostos_"+tipo+");\">";
   for (const k of Object.keys(unidades)) html+="<option value=\""+k+"\""+((k==uKey)?" selected":"")+">clientes por "+unidades[k].por+"</option>";
   html+="</select></p>\n";
 
@@ -318,3 +327,32 @@ function notacionInge(data, tipo) {
 }
 window.qcNotacionInge=notacionInge;
 
+
+/**
+ * Mejora: texto de la columna "Estable?" del modo tabla.
+ * @param {Number} lambda Tasa de llegada
+ * @param {Number} capacidad Capacidad total de servicio (s*mu)
+ * @returns {String} "Si (...)" o "No (...)"
+ */
+function estabilidad(lambda, capacidad) {
+  const f=x=>x.toLocaleString(undefined,{maximumFractionDigits:4});
+  if (lambda<capacidad) return "S&iacute; ("+f(lambda)+" &lt; "+f(capacidad)+")";
+  return "No ("+f(lambda)+" &ge; "+f(capacidad)+")";
+}
+
+/**
+ * Mejora: marca en el modo tabla la fila con el menor costo total.
+ * @param {Object} table Tabla (objeto Table)
+ * @param {Array} costos Lista de {fila, ctL, ctLq, col}
+ */
+function marcarMinimos(table, costos) {
+  if (costos.length<2) return;
+  const filaDe=k=>(k<table.rows.length)?table.rows[k]:table.cols;
+  for (const campo of ["ctL","ctLq"]) {
+    let mejor=costos[0];
+    for (const c of costos) if (c[campo]<mejor[campo]) mejor=c;
+    const fila=filaDe(mejor.fila);
+    const col=mejor.col+((campo=="ctL")?0:1);
+    if (fila!=null && fila.length>col) fila[col]=fila[col]+" &larr; m&iacute;nimo";
+  }
+}

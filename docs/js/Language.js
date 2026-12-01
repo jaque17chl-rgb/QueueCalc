@@ -835,54 +835,54 @@ lang=languageEN;
 
 lang.GUI={};
 lang.GUI.imageMode="en";
-lang.GUI.Name="Queue calculator";
-lang.GUI.PrivacyTitle="Info";
-lang.GUI.PrivacyInfo="All calculations are performed entirely in the browser.<br>This Webapp does not perform any further communication with the server after loading the HTML and script code.";
+lang.GUI.Name="Calculadora de colas";
+lang.GUI.PrivacyTitle="Informaci&oacute;n";
+lang.GUI.PrivacyInfo="Todos los c&aacute;lculos se hacen en el navegador.<br>La aplicaci&oacute;n no env&iacute;a datos al servidor despu&eacute;s de cargar la p&aacute;gina.";
 lang.GUI.OtherLanguage="Eine <a href=\"index_de.html\" onclick=\"localStorage.setItem('selectedLanguage','de')\"><b>deutsche Version</b></a> dieses Rechners steht ebenfalls zur Verfügung.";
 lang.GUI.OtherLanguageApp="Eine <a href=\"index-app_de.html\" onclick=\"localStorage.setItem('selectedLanguage','de')\"><b>deutsche Version</b></a> dieses Rechners steht ebenfalls zur Verfügung.";
-lang.GUI.modeValues="Individual values";
-lang.GUI.modeValuesOnly="Values";
-lang.GUI.modeTable="Table";
-lang.GUI.modeDiagram="Diagram";
-lang.GUI.modeValues2="Number of operators";
+lang.GUI.modeValues="Valores individuales";
+lang.GUI.modeValuesOnly="Valores";
+lang.GUI.modeTable="Tabla";
+lang.GUI.modeDiagram="Gr&aacute;fico";
+lang.GUI.modeValues2="N&uacute;mero de servidores";
 lang.GUI.modeRangeStart="Desde";
 lang.GUI.modeRangeStep="Paso";
 lang.GUI.modeRangeEnd="Hasta";
-lang.GUI.modeMore="More information";
-lang.GUI.formulaErlangB="Erlang-B formula";
-lang.GUI.formulaErlangBLong="Erlang-B formula (M/M/c model)";
+lang.GUI.modeMore="M&aacute;s informaci&oacute;n";
+lang.GUI.formulaErlangB="F&oacute;rmula de Erlang-B";
+lang.GUI.formulaErlangBLong="F&oacute;rmula de Erlang-B (modelo M/M/c/c)";
 lang.GUI.formulaErlangBInfo="The Erlang B formula allows the computation of the performance indicators of an <b>M/M/c/c</b> model, i.e., a queueing model without waiting room with exponentially distributed inter-arrival and service times and c&ge;1 operators.";
 lang.GUI.formulaErlangBLimitations="Limitations of the Erlang-B formula";
-lang.GUI.formulaErlangC="Erlang-C formula";
-lang.GUI.formulaErlangCLong="Erlang-C formula (M/M/c model)";
-lang.GUI.formulaErlangCInfo="The Erlang C formula allows the computation of the performance indicators of an <b>M/M/c</b> model, i.e., a queueing model with exponentially distributed inter-arrival and service times and c&ge;1 operators.";
-lang.GUI.formulaErlangCLimitations="Limitations of the Erlang-C formula";
-lang.GUI.formulaExtErlangC="Extended Erlang-C formula";
-lang.GUI.formulaExtErlangCLong="Extended Erlang-C formula (M/M/c/K+M model)";
+lang.GUI.formulaErlangC="F&oacute;rmula de Erlang-C";
+lang.GUI.formulaErlangCLong="F&oacute;rmula de Erlang-C (modelos M/M/1 y M/M/s)";
+lang.GUI.formulaErlangCInfo="La f&oacute;rmula de Erlang-C calcula las medidas de rendimiento de un modelo <b>M/M/s</b>: llegadas Poisson (tiempos entre llegadas exponenciales), tiempos de servicio exponenciales y s &ge; 1 servidores. Con s = 1 es el modelo <b>M/M/1</b>.";
+lang.GUI.formulaErlangCLimitations="Limitaciones de la f&oacute;rmula de Erlang-C";
+lang.GUI.formulaExtErlangC="F&oacute;rmula de Erlang-C extendida";
+lang.GUI.formulaExtErlangCLong="F&oacute;rmula de Erlang-C extendida (modelo M/M/c/K+M)";
 lang.GUI.formulaExtErlangCInfo="In addition to the possibilities of the Erlang C formula, the extended Erlang C formula allows to map <b>>waiting cancelations</b> as well as a <b>limited waiting room size</b>, i.e. it allows the computation of the performance indicators of an <b>M/M/c/K+M</b> model.";
 lang.GUI.formulaExtErlangCLimitations="Limitations of the extended Erlang-C formula";
-lang.GUI.formulaPC="Pollaczek-Chintschin formula";
-lang.GUI.formulaPCLong="Pollaczek-Chintschin formula (M/G/1 model)";
-lang.GUI.formulaPCInfo="The Pollaczek-Chintschin formula no longer requires that the service times are distributed exponentially. But for this only models with one operator can be examined (<b>M/G/1</b> model).";
-lang.GUI.formulaPCLimitations="Limitations of the Pollaczek-Chintschin formula";
-lang.GUI.formulaKingman="Kingman approximation formula";
-lang.GUI.formulaKingmanLong="Kingman approximation formula (G/G/1 model)";
+lang.GUI.formulaPC="F&oacute;rmula de Pollaczek-Khinchine";
+lang.GUI.formulaPCLong="F&oacute;rmula de Pollaczek-Khinchine (modelos M/G/1 y M/D/1)";
+lang.GUI.formulaPCInfo="La f&oacute;rmula de Pollaczek-Khinchine ya no exige que los tiempos de servicio sean exponenciales; basta con la media y el coeficiente de variaci&oacute;n. Solo sirve para <b>un servidor</b> (modelo <b>M/G/1</b>). Con CV = 0 (servicio constante) es el modelo <b>M/D/1</b>.";
+lang.GUI.formulaPCLimitations="Limitaciones de la f&oacute;rmula de Pollaczek-Khinchine";
+lang.GUI.formulaKingman="Aproximaci&oacute;n de Kingman";
+lang.GUI.formulaKingmanLong="Aproximaci&oacute;n de Kingman (modelo G/G/1)";
 lang.GUI.formulaKingmanInfo="The Kingman approximation formula no longer requires that the inter-arrival and service times are distributed exponentially  (<b>G/G/1</b>-Modell). In particular, this allows the use of <b>coefficients of variation</b> different from 1. The Kingman approximation formula is just like the Pollaczek-Chintschin formula limited to models with only one operator.";
 lang.GUI.formulaKingmanLimitations="Limitations of the Kingman approximation formula";
-lang.GUI.formulaAC="Allen-Cunneen approximation formula";
-lang.GUI.formulaACLong="Allen-Cunneen approximation formula (G/G/c model)";
+lang.GUI.formulaAC="Aproximaci&oacute;n de Allen-Cunneen";
+lang.GUI.formulaACLong="Aproximaci&oacute;n de Allen-Cunneen (modelo G/G/c)";
 lang.GUI.formulaACInfo="The Allen-Cunneen approximation formula no longer requires that the inter-arrival and service times are distributed exponentially  (<b>G/G/c</b>-Modell). In particular, this allows the use of <b>coefficients of variation</b> different from 1.";
 lang.GUI.formulaACLimitations="Limitations of the Allen-Cunneen approximation formula";
-lang.GUI.formulaExtAC="Extended Allen-Cunneen approximation formula";
+lang.GUI.formulaExtAC="Aproximaci&oacute;n de Allen-Cunneen extendida";
 lang.GUI.formulaExtACLong="Extended Allen-Cunneen approximation formula (G<sup>b<sub>I</sub></sup>/G<sup>b<sub>S</sub></sup>/c model)";
 lang.GUI.formulaExtACInfo="The extended Allen-Cunneen approximation formula additionally allows to map <b>batch arrivals</b>, <b>batch service</b> as well as <b>operator downtimes</b> (<b>G<sup>b<sub>I</sub></sup>/G<sup>b<sub>S</sub></sup>/c</b>-Modell).";
 lang.GUI.formulaExtACLimitations="Limitations of the extended Allen-Cunneen approximation formula";
-lang.GUI.formulaCompare="Design of queueing systems";
-lang.GUI.formulaCompareLong="Design of queueing systems";
+lang.GUI.formulaCompare="Dise&ntilde;o de sistemas de colas";
+lang.GUI.formulaCompareLong="Dise&ntilde;o de sistemas de colas";
 lang.GUI.formulaCompareInfo="The formulas of queueing theory can be used to study everyday queueing situations in which the system is configured differently.";
 lang.GUI.formulasCompareMoreInfo=`Interpretation of the results`;
-lang.GUI.formulaShortestQueue="Choice of the shortest queue";
-lang.GUI.formulaShortestQueueLong="Choice of the shortest queue";
+lang.GUI.formulaShortestQueue="Elecci&oacute;n de la cola m&aacute;s corta";
+lang.GUI.formulaShortestQueueLong="Elecci&oacute;n de la cola m&aacute;s corta";
 lang.GUI.formulaShortestQueueInfo="The choice of the shorter queue is a good estimator of which queue will get you to the checkout faster. However, as the length of the two queues increases, the probability of getting to the checkout faster in the longer queue increases.";
 lang.GUI.formulaShortestQueueA="Length of the longer queue";
 lang.GUI.formulaShortestQueueAWaitingTime="Waiting time in the longer queue";
@@ -893,125 +893,125 @@ lang.GUI.formulaShortestQueueAInfo2="";
 lang.GUI.formulaShortestQueueBInfo1="The shorter queue represents the natural choice for newly arriving customers. It is assumed that the waiting time at this queue is shorter than at the longer queue.";
 lang.GUI.formulaShortestQueueBInfo2="";
 lang.GUI.formulaShortestQueueInfoAB="Probability of having to wait longer in the shorter queue";
-lang.GUI.formulaEconomyOfScale="Economy of Scale";
-lang.GUI.formulaEconomyOfScaleLong="Economy of Scale";
+lang.GUI.formulaEconomyOfScale="Econom&iacute;a de escala";
+lang.GUI.formulaEconomyOfScaleLong="Econom&iacute;a de escala";
 lang.GUI.formulaEconomyOfScaleInfo="In terms of stochastic systems, the economy of scale describes the effect that waiting times are shorter in larger systems than in smaller systems, with an overall identical workload. In queueing models with more operators, fluctuations in the arrival stream and in the service times can balance each other out better than in smaller systems.";
-lang.GUI.formulaCallCenter="Call center planning";
-lang.GUI.formulaCallCenterLong="Call center planning";
+lang.GUI.formulaCallCenter="Planificaci&oacute;n de call center";
+lang.GUI.formulaCallCenterLong="Planificaci&oacute;n de call center";
 lang.GUI.formulaCallCenterInfo="This model can be used to examine the effects of adding or removing individual operators from the process station. In addition to a diagram in which the results are displayed as a function of the number of agents used, the specific effects of individual change steps are shown in tabular form.";
-lang.GUI.tabHome="Start";
-lang.GUI.tabErlangB="Erlang-B formula";
+lang.GUI.tabHome="Inicio";
+lang.GUI.tabErlangB="F&oacute;rmula de Erlang-B";
 lang.GUI.tabErlangBInfo="M/M/c/C";
-lang.GUI.tabErlangC="Erlang-C formula";
-lang.GUI.tabErlangCInfo="M/M/c";
-lang.GUI.tabExtErlangC="Extended Erlang-C formula";
+lang.GUI.tabErlangC="F&oacute;rmula de Erlang-C (M/M/1 y M/M/s)";
+lang.GUI.tabErlangCInfo="M/M/s";
+lang.GUI.tabExtErlangC="F&oacute;rmula de Erlang-C extendida";
 lang.GUI.tabExtErlangCInfo="M/M/c/K+M";
-lang.GUI.tabGeneralS="General service times";
-lang.GUI.tabPC="Pollaczek-Chintschin formula";
+lang.GUI.tabGeneralS="Tiempos de servicio generales";
+lang.GUI.tabPC="F&oacute;rmula de Pollaczek-Khinchine (M/G/1 y M/D/1)";
 lang.GUI.tabPCInfo="M/G/1";
-lang.GUI.tabKingman="Kingman approximation formula"
+lang.GUI.tabKingman="Aproximaci&oacute;n de Kingman";
 lang.GUI.tabKingmanInfo="G/G/1";
-lang.GUI.tabAC="Allen-Cunneen approximation formula";
+lang.GUI.tabAC="Aproximaci&oacute;n de Allen-Cunneen";
 lang.GUI.tabACInfo="G/G/c";
-lang.GUI.tabExtAC="Extended Allen-Cunneen approximation formula";
+lang.GUI.tabExtAC="Aproximaci&oacute;n de Allen-Cunneen extendida";
 lang.GUI.tabExtACInfo="G<sup>b<sub>I</sub></sup>/G<sup>b<sub>S</sub></sup>/c";
-lang.GUI.tabDesign="System design";
-lang.GUI.tabCompare="Comparison of different strategies";
-lang.GUI.tabShortestQueue="Choice of the shortest queue";
-lang.GUI.tabEconomyOfScale="Economy of Scale";
-lang.GUI.tabCallCenter="Call center planning";
-lang.GUI.tabSimulation='Simulation';
+lang.GUI.tabDesign="Dise&ntilde;o del sistema";
+lang.GUI.tabCompare="Comparaci&oacute;n de estrategias";
+lang.GUI.tabShortestQueue="Elecci&oacute;n de la cola m&aacute;s corta";
+lang.GUI.tabEconomyOfScale="Econom&iacute;a de escala";
+lang.GUI.tabCallCenter="Planificaci&oacute;n de call center";
+lang.GUI.tabSimulation="Simulaci&oacute;n";
 lang.GUI.tabSimulationInfo='If the capabilities of the (extended) Erlang-C formula and the (extended) Allen-Cunneen approximation formula are not sufficient anymore to model a queueing system, one of the open source <b>simulation tools</b> offered here can be used.';
-lang.GUI.tabHelp="Help";
-lang.GUI.tabHelpDoc="Queueing theory";
-lang.GUI.tabHelpGlossary="Glossary";
+lang.GUI.tabHelp="Ayuda";
+lang.GUI.tabHelpDoc="Teor&iacute;a de colas";
+lang.GUI.tabHelpGlossary="Glosario";
 lang.GUI.tabHelpTextbook="Textbook<br>\"Simulation mit dem<br>Warteschlangensimulator\"<br>(German)";
-lang.GUI.tabLanguageMode="Language";
-lang.GUI.tabLanguageModeDe="German";
-lang.GUI.tabLanguageModeEn="English";
-lang.GUI.tabColorMode="Color mode";
-lang.GUI.tabColorModeLight="Light";
-lang.GUI.tabColorModeDark="Dark";
-lang.GUI.tabColorModeSystemDefault="System default";
+lang.GUI.tabLanguageMode="Idioma";
+lang.GUI.tabLanguageModeDe="Alem&aacute;n";
+lang.GUI.tabLanguageModeEn="Espa&ntilde;ol";
+lang.GUI.tabColorMode="Colores";
+lang.GUI.tabColorModeLight="Claro";
+lang.GUI.tabColorModeDark="Oscuro";
+lang.GUI.tabColorModeSystemDefault="Seg&uacute;n el sistema";
 lang.GUI.diagramInfo="Si no se ven todas las curvas, puede ser porque est&aacute;n una encima de otra.<br>Haciendo clic en los nombres de la <b>leyenda</b> se puede mostrar u ocultar cada curva.";
-lang.GUI.copyTable="Copy table";
-lang.GUI.saveTable="Save table";
-lang.GUI.copyDiagram="Copy";
-lang.GUI.saveDiagram="Save";
-lang.GUI.copyDiagramTable="Copy diagram data as table";
-lang.GUI.saveDiagramTable="Save diagram data as table";
-lang.GUI.copyDiagramImage="Copy diagram image";
-lang.GUI.copyDiagramImageError="Your browser does not support copying images to clipboard.";
-lang.GUI.saveDiagramImage="Save diagram image";
-lang.GUI.results='Results';
-lang.GUI.nextSteps="Next steps";
+lang.GUI.copyTable="Copiar tabla";
+lang.GUI.saveTable="Guardar tabla";
+lang.GUI.copyDiagram="Copiar";
+lang.GUI.saveDiagram="Guardar";
+lang.GUI.copyDiagramTable="Copiar datos del gr&aacute;fico como tabla";
+lang.GUI.saveDiagramTable="Guardar datos del gr&aacute;fico como tabla";
+lang.GUI.copyDiagramImage="Copiar imagen del gr&aacute;fico";
+lang.GUI.copyDiagramImageError="Tu navegador no permite copiar im&aacute;genes al portapapeles.";
+lang.GUI.saveDiagramImage="Guardar imagen del gr&aacute;fico";
+lang.GUI.results="Resultados";
+lang.GUI.nextSteps="Siguientes pasos";
 lang.GUI.nextStepsErlangBTable="Output multiple Erlang-B values as a table";
 lang.GUI.nextStepsErlangBDiagram="Display multiple Erlang-B values as a diagram";
-lang.GUI.nextStepsErlangCTable="Output multiple Erlang-C values as a table";
-lang.GUI.nextStepsErlangCDiagram="Display multiple Erlang-C values as a diagram";
+lang.GUI.nextStepsErlangCTable="Ver varios valores de Erlang-C en una tabla";
+lang.GUI.nextStepsErlangCDiagram="Ver varios valores de Erlang-C en un gr&aacute;fico";
 lang.GUI.nextStepsExtErlangCTable="Output multiple extended Erlang-C values as a table";
 lang.GUI.nextStepsExtErlangCDiagram="Display multiple extended Erlang-C values as a diagram";
-lang.GUI.nextStepsPCTable="Output multiple Pollaczek-Chintschin values as a table";
-lang.GUI.nextStepsPCDiagram="Display multiple Pollaczek-Chintschin values as a diagram";
+lang.GUI.nextStepsPCTable="Ver varios valores de Pollaczek-Khinchine en una tabla";
+lang.GUI.nextStepsPCDiagram="Ver varios valores de Pollaczek-Khinchine en un gr&aacute;fico";
 lang.GUI.nextStepsKingmanTable="Output multiple Kingman values as a table";
 lang.GUI.nextStepsKingmanDiagram="Display multiple Kingman values as a diagram";
 lang.GUI.nextStepsACTable="Output multiple Allen-Cunneen values as a table";
 lang.GUI.nextStepsACDiagram="Display multiple Allen-Cunneen values as a diagram";
 lang.GUI.nextStepsExtACTable="Output multiple extended Allen-Cunneen values as a table";
 lang.GUI.nextStepsExtACDiagram="Display multiple extended Allen-Cunneen values as a diagram";
-lang.GUI.tabDownloads="Downloads";
-lang.GUI.tabDownloadAppInfo="The queue calculator can be downloaded as an offline executable application:";
-lang.GUI.tabDownloadAppExe="Windows application (exe)";
-lang.GUI.tabDownloadAppZip="Linux and MacOS application (zip)";
-lang.GUI.tabDownloadsInfo="The formulas stored in the calculation routines on this page are also available for download as spreadsheets and as program code libraries:";
-lang.GUI.tabDownloadsInfoDocs="Additional explanations are also available for some models in PDF format:";
-lang.GUI.tabDownloadsInfoDocsErlangC="Proof of the Erlang C formula";
-lang.GUI.tabDownloadsInfoDocsShorterQueue="Shorter queue";
+lang.GUI.tabDownloads="Descargas";
+lang.GUI.tabDownloadAppInfo="La calculadora se puede descargar como aplicaci&oacute;n sin conexi&oacute;n:";
+lang.GUI.tabDownloadAppExe="Aplicaci&oacute;n para Windows (exe)";
+lang.GUI.tabDownloadAppZip="Aplicaci&oacute;n para Linux y MacOS (zip)";
+lang.GUI.tabDownloadsInfo="Las f&oacute;rmulas de esta p&aacute;gina tambi&eacute;n se pueden descargar como hojas de c&aacute;lculo y como c&oacute;digo:";
+lang.GUI.tabDownloadsInfoDocs="Algunos modelos tienen explicaciones adicionales en PDF:";
+lang.GUI.tabDownloadsInfoDocsErlangC="Demostraci&oacute;n de la f&oacute;rmula de Erlang-C";
+lang.GUI.tabDownloadsInfoDocsShorterQueue="Cola m&aacute;s corta";
 lang.GUI.tabDownloadsInfoDocsErlangCFile="ProofOfTheErlangCFormula.pdf";
 lang.GUI.tabDownloadsInfoDocsShorterQueueFile="ShorterQueue.pdf";
-lang.GUI.tabDownloadsExcel="Excel Workbook";
-lang.GUI.tabDownloadsLibreOffice="OpenOffice/LibreOffice Workbook";
-lang.GUI.tabDownloadsJS="Javascript code";
-lang.GUI.tabDownloadsPython="Python code";
-lang.GUI.tabDownloadsPythonNB="Notebook using the Python code";
-lang.GUI.tabDownloadsR="R code";
-lang.GUI.tabMathematicsInfo="Documents";
-lang.GUI.tabMathematicsInfoPages="General information:";
-lang.GUI.simulators="Simulators";
+lang.GUI.tabDownloadsExcel="Libro de Excel";
+lang.GUI.tabDownloadsLibreOffice="Libro de OpenOffice/LibreOffice";
+lang.GUI.tabDownloadsJS="C&oacute;digo Javascript";
+lang.GUI.tabDownloadsPython="C&oacute;digo Python";
+lang.GUI.tabDownloadsPythonNB="Notebook con el c&oacute;digo Python";
+lang.GUI.tabDownloadsR="C&oacute;digo R";
+lang.GUI.tabMathematicsInfo="Documentos";
+lang.GUI.tabMathematicsInfoPages="Informaci&oacute;n general:";
+lang.GUI.simulators="Simuladores";
 lang.GUI.homeURL="queueingsimulation.de";
-lang.GUI.Imprint="Imprint";
-lang.GUI.Privacy="Privacy";
-lang.GUI.Permalink="Permalink to these settings";
-lang.GUI.ModelImage="Illustration of the queueing model";
+lang.GUI.Imprint="Aviso legal";
+lang.GUI.Privacy="Privacidad";
+lang.GUI.Permalink="Enlace permanente a estos datos";
+lang.GUI.ModelImage="Ilustraci&oacute;n del modelo de colas";
 
 lang.WaitingTimeDist={};
-lang.WaitingTimeDist.button="Show waiting time distribution";
-lang.WaitingTimeDist.heading="Waiting time distribution";
-lang.WaitingTimeDist.closeWindow="Close window";
-lang.WaitingTimeDist.closeWindowShort="Close";
+lang.WaitingTimeDist.button="Ver distribuci&oacute;n del tiempo de espera";
+lang.WaitingTimeDist.heading="Distribuci&oacute;n del tiempo de espera";
+lang.WaitingTimeDist.closeWindow="Cerrar ventana";
+lang.WaitingTimeDist.closeWindowShort="Cerrar";
 lang.WaitingTimeDistN={};
-lang.WaitingTimeDistN.button="Show distribution of the number of clients in the system";
-lang.WaitingTimeDistN.heading="Distribution of the number of clients in the system";
+lang.WaitingTimeDistN.button="Ver probabilidades Pn (clientes en el sistema)";
+lang.WaitingTimeDistN.heading="Probabilidad de que haya n clientes en el sistema";
 lang.WaitingTimeDistNQ={};
-lang.WaitingTimeDistNQ.button="Show distribution of the number of clients in the queue";
-lang.WaitingTimeDistNQ.heading="Distribution of the number of clients in the queue";
+lang.WaitingTimeDistNQ.button="Ver probabilidades de clientes en la cola";
+lang.WaitingTimeDistNQ.heading="Probabilidad de que haya n clientes en la cola";
 lang.WaitingTimeDistCBusy={};
-lang.WaitingTimeDistCBusy.button="Show distribution of the number of busy operators";
-lang.WaitingTimeDistCBusy.heading="Distribution of the number of busy operators";
-lang.WaitingTimeDistCBusy.yLabel="P(cBusy=n)";
+lang.WaitingTimeDistCBusy.button="Ver probabilidades de servidores ocupados";
+lang.WaitingTimeDistCBusy.heading="Probabilidad de que haya n servidores ocupados";
+lang.WaitingTimeDistCBusy.yLabel="P(ocupados=n)";
 
 lang.model={};
-lang.model.explanationsShow="Show explanations";
-lang.model.explanationsHide="Hide explanations";
-lang.model.formulaShow="Show formulas";
-lang.model.formulaHide="Hide formulas";
-lang.model.invalid="The input parameters are not valid.";
-lang.model.invalidNotNegativeInt="A <b>non-negative integer</b> has to be entered.";
-lang.model.invalidNotNegativeFloat="A <b>non-negative number</b> has to be entered.";
-lang.model.invalidPositiveInt="A <b>positive integer</b> has to be entered.";
-lang.model.invalidPositiveFloat="A <b>positive number</b> has to be entered.";
-lang.model.invalidPercent="A <b>probability</b> has to be entered (value between 0 and 1).";
-lang.model.noParameterChosen="No parameter to be varied was chosen.";
+lang.model.explanationsShow="Mostrar explicaciones";
+lang.model.explanationsHide="Ocultar explicaciones";
+lang.model.formulaShow="Mostrar f&oacute;rmulas";
+lang.model.formulaHide="Ocultar f&oacute;rmulas";
+lang.model.invalid="Los datos ingresados no son v&aacute;lidos.";
+lang.model.invalidNotNegativeInt="Hay que ingresar un <b>n&uacute;mero entero no negativo</b>.";
+lang.model.invalidNotNegativeFloat="Hay que ingresar un <b>n&uacute;mero no negativo</b>.";
+lang.model.invalidPositiveInt="Hay que ingresar un <b>n&uacute;mero entero positivo</b>.";
+lang.model.invalidPositiveFloat="Hay que ingresar un <b>n&uacute;mero positivo</b>.";
+lang.model.invalidPercent="Hay que ingresar una <b>probabilidad</b> (valor entre 0 y 1).";
+lang.model.noParameterChosen="No elegiste ning&uacute;n dato como <b>Variable</b>. En el modo Tabla o Gr&aacute;fico, un dato tiene que estar en la pesta&ntilde;a &quot;Variable&quot; (con Desde, Paso y Hasta).";
 lang.model.inputInterArrivalTimeMean="Mean inter-arrival time";
 lang.model.inputInterArrivalTimeMeanInfo1="The mean inter-arrival time specifies the average time span between two immediately consecutive customer arrivals.";
 lang.model.inputInterArrivalTimeMeanInfo2="In queueing theory, instead of the mean inter-arrival time E[I], the <b>arrival rate &lambda;</b> is also frequently used. The arrival rate is the reciprocal of the mean inter-arrival time, i.e. &lambda;=1/E[I].";
@@ -1024,27 +1024,27 @@ lang.model.inputInterArrivalBatchSizeInfo2="An arrival batch size of 2 and a mea
 lang.model.inputServiceTimeMean="Mean service time";
 lang.model.inputServiceTimeMeanInfo1="";
 lang.model.inputServiceTimeMeanInfo2="In queueing theory, instead of the mean service time E[S], the <b>service rate &mu;</b> is also frequently used. The service rate is the reciprocal of the mean service time, i.e. &mu;=1/E[S].",
-lang.model.inputArrivalRate="Arrival rate &lambda;";
-lang.model.inputArrivalRateInfo1="Average number of customers arriving per time unit (arrival rate &lambda;).";
-lang.model.inputArrivalRateInfo2="The mean inter-arrival time is calculated internally as E[I]=1/&lambda;.";
-lang.model.inputServiceRate="Service rate &mu;";
-lang.model.inputServiceRateInfo1="Average number of customers one operator can serve per time unit (service rate &mu;).";
-lang.model.inputServiceRateInfo2="The mean service time is calculated internally as E[S]=1/&mu;.";
-lang.model.inputServiceTimeCV="Coefficient of variation of the service times";
-lang.model.inputServiceTimeCVInfo1="The coefficient of variation controls the variation of the service times. A coefficient of variation of 0 means that the service times all have the same length. A coefficient of variation of 1 corresponds to a variation according to the exponential distribution.";
+lang.model.inputArrivalRate="Tasa de llegada &lambda;";
+lang.model.inputArrivalRateInfo1="N&uacute;mero promedio de clientes que llegan por unidad de tiempo (tasa de llegada &lambda;). Tambi&eacute;n se pueden escribir fracciones, por ejemplo 2/24.";
+lang.model.inputArrivalRateInfo2="Internamente se usa el tiempo medio entre llegadas E[I] = 1/&lambda;.";
+lang.model.inputServiceRate="Tasa de servicio &mu;";
+lang.model.inputServiceRateInfo1="N&uacute;mero promedio de clientes que puede atender un servidor por unidad de tiempo (tasa de servicio &mu;). Si el dato es un tiempo de servicio, &mu; = 1/tiempo (por ejemplo 15 min &rarr; &mu; = 60/15 = 4 por hora).";
+lang.model.inputServiceRateInfo2="Internamente se usa el tiempo medio de servicio E[S] = 1/&mu;.";
+lang.model.inputServiceTimeCV="Coeficiente de variaci&oacute;n del servicio (CV = &sigma; / media)";
+lang.model.inputServiceTimeCVInfo1="CV = desviaci&oacute;n est&aacute;ndar del servicio / tiempo medio de servicio (se puede escribir como fracci&oacute;n, por ejemplo 2/5). <b>CV = 0</b>: servicio constante (M/D/1). <b>CV = 1</b>: servicio exponencial (igual que M/M/1).";
 lang.model.inputServiceTimeCVInfo2="";
 lang.model.inputServiceBatchSize="Service batch size";
 lang.model.inputServiceBatchSizeInfo1="The service batch size indicates how many customers are served simultaneously by one operator. b(S)=1 means that the customers are served individually.";
 lang.model.inputServiceBatchSizeInfo2="A service batch size of 2 and an average service time of 60 means that, on average, 30 time units are required to serve one customer.";
-lang.model.inputNumberOfOperators="Number of operators";
-lang.model.inputNumberOfOperatorsInfo1="The specified number of operators works in parallel at the service station.";
+lang.model.inputNumberOfOperators="N&uacute;mero de servidores (s)";
+lang.model.inputNumberOfOperatorsInfo1="Cantidad de servidores que atienden en paralelo. Con 1 servidor es el modelo M/M/1.";
 lang.model.inputNumberOfOperatorsInfo2="";
-lang.model.inputServiceLevel="Service level";
-lang.model.inputServiceLevelSeconds="Service level seconds value";
-lang.model.inputServiceLevelInfo1="This value is optional. If a value &ge;0 is specified here, then in addition to the usual parameters, the number of customers who had to wait the maximum time specified here is calculated (<b>P(W&le;t)</b>).";
+lang.model.inputServiceLevel="Nivel de servicio (opcional)";
+lang.model.inputServiceLevelSeconds="Tiempo l&iacute;mite t";
+lang.model.inputServiceLevelInfo1="Opcional; se puede dejar vac&iacute;o. Si se escribe un tiempo t, se calcula tambi&eacute;n el porcentaje de clientes que espera como m&aacute;ximo t (<b>P(W&le;t)</b>), en la misma unidad de tiempo que &lambda; y &mu;.";
 lang.model.inputServiceLevelInfo2="";
-lang.model.inputServiceLevelInfo3t="This value specifies <strong>how many seconds</strong> a certain proportion of customers should wait at most.";
-lang.model.inputServiceLevelInfo3P="This value specifies the <strong>maximum proportion</strong> of customers who should wait a maximum of <strong>t</strong> seconds (<b>P(W&le;t)</b>).";
+lang.model.inputServiceLevelInfo3t="Tiempo m&aacute;ximo de espera t (en la misma unidad de tiempo que &lambda; y &mu;).";
+lang.model.inputServiceLevelInfo3P="Proporci&oacute;n m&iacute;nima de clientes que debe esperar como m&aacute;ximo t (<b>P(W&le;t)</b>), por ejemplo 0,8 = 80 %.";
 lang.model.inputSystemSize="System size";
 lang.model.inputSystemSizeInfo1="Customers arriving while all waiting spaces are occupied will be turned away.";
 lang.model.inputSystemSizeInfo2="K is the sum of waiting and serving places, i.e. K must be at least as large as c.";
@@ -1067,20 +1067,20 @@ lang.model.inputUtilizationInfo2c="Normally, the utilization of the operators ca
 lang.model.inputPReject="Rejection probability";
 lang.model.inputPRejectInfo1="The rejection probability can be selected between &ge;0% and &lt;100%.";
 lang.model.inputPRejectInfo2="Normally, the rejection probability cannot be specified directly. In this model, the number of operators is adjusted so that the set rejection probability is not exceeded.";
-lang.model.impossibleServiceLevel="The set service level cannot be achieved in a stochastic system. The requirement is that no customer should ever have to wait. This cannot be guaranteed.";
+lang.model.impossibleServiceLevel="Ese nivel de servicio no se puede lograr: pedir que ning&uacute;n cliente espere nunca es imposible en un sistema aleatorio.";
 
 lang.statistics={};
-lang.statistics.unitTime='Tiempo';
+lang.statistics.unitTime='Tiempo (unidad de λ y μ)';
 lang.statistics.unitNumber='Clientes';
 lang.statistics.unitFraction='Probabilidad / Utilización';
-lang.statistics.conversion="Conversion";
+lang.statistics.conversion="Conversi&oacute;n";
 lang.statistics.characteristicsModeInput="Input";
 lang.statistics.characteristicsModeNet="net";
-lang.statistics.headingInputParameters="Input parameters";
-lang.statistics.headingDirectCalculableParameters="Directly calculable parameters";
+lang.statistics.headingInputParameters="Datos de entrada";
+lang.statistics.headingDirectCalculableParameters="Par&aacute;metros calculados directamente";
 lang.statistics.headingErlangBResults="Erlang-B results";
-lang.statistics.headingErlangCResults="Erlang-C results";
-lang.statistics.headingPCResults="Pollaczek-Chintschin results";
+lang.statistics.headingErlangCResults="Resultados de Erlang-C";
+lang.statistics.headingPCResults="Resultados de Pollaczek-Khinchine";
 lang.statistics.headingKingmanResults="Kingman results";
 lang.statistics.headingACResults="Allen-Cunneen results";
 lang.statistics.headingACCorrectionFactors="Correction factors";
@@ -1090,44 +1090,44 @@ lang.statistics.headingCompareResults="Comparison of the models";
 lang.statistics.headingCompareResultsRank="place";
 lang.statistics.CorrectionFactorKLB="Krämer Langenbach-Belz correction factor";
 lang.statistics.CorrectionFactorH="Hanschke correction term";
-lang.statistics.rhoError="Only for &rho;&le;1 a steady state can occur. Therefore, no parameters can be calculated for the current model.";
+lang.statistics.rhoError="Solo hay estado estable si &rho; &lt; 1 (&lambda; &lt; s&middot;&mu;). Con estos datos el sistema no es estable y no se pueden calcular las medidas.";
 lang.statistics.arrivalAnsServiceRate="Arrival and service rate";
-lang.statistics.arrivalRate="Arrival rate";
-lang.statistics.arrivalRateInfo="average inter-arrival time";
+lang.statistics.arrivalRate="Tasa de llegada";
+lang.statistics.arrivalRateInfo="tiempo medio entre llegadas";
 lang.statistics.arrivalRateNet="Net arrival rate";
-lang.statistics.serviceRate="Service rate";
-lang.statistics.serviceRateInfo="average service time";
+lang.statistics.serviceRate="Tasa de servicio";
+lang.statistics.serviceRateInfo="tiempo medio de servicio";
 lang.statistics.cancelationRate="Cancelation rate";
 lang.statistics.cancelationRateInfo="average waiting time tolerance";
-lang.statistics.NumberOfOperators="Number of operators";
+lang.statistics.NumberOfOperators="N&uacute;mero de servidores";
 lang.statistics.SystemSize="System size";
 lang.statistics.SystemSizeInfo="Sum of waiting and service room";
 lang.statistics.SystemSizeError="The system size (K) is chosen to be smaller than the number of operators (c). Since the system size is the sum of waiting and services places, this is not a valid model.";
-lang.statistics.Workload="Workload";
+lang.statistics.Workload="Intensidad de tr&aacute;fico";
 lang.statistics.WorkloadErlang="Erlang";
-lang.statistics.Utilization="Utilization";
+lang.statistics.Utilization="Factor de utilizaci&oacute;n";
 lang.statistics.UtilizationNet="Net Utilization";
 lang.statistics.UtilizationInputInfo="These are theoretical values related to the arrival rate. Due to waiting cancellations, the real arrival rate at the operators may be lower.";
 lang.statistics.UtilizationErlangC="For comparison without rejections";
 lang.statistics.WaitingTimeDistribution="Waiting time distribution";
 lang.statistics.WaitingTimeDistributionInfo="where <i>Q</i> is the regularized incomplete Gamma function";
-lang.statistics.P1="Factor for waiting time distribution";
-lang.statistics.averageWaitingTime="Average waiting time";
+lang.statistics.P1="Factor de la distribuci&oacute;n del tiempo de espera";
+lang.statistics.averageWaitingTime="Tiempo promedio de espera en la cola";
 lang.statistics.variationWaitingTime="Variation of the waiting times";
-lang.statistics.averageResidenceTime="Average residence time";
+lang.statistics.averageResidenceTime="Tiempo promedio en el sistema";
 lang.statistics.variationResidenceTime="Variation of the residence times";
-lang.statistics.flowFactor="Flow factor";
-lang.statistics.averageNQ="Average number of clients in the queue";
+lang.statistics.flowFactor="Factor de flujo";
+lang.statistics.averageNQ="N&uacute;mero promedio de clientes en la cola";
 lang.statistics.variationNQ="Variation of the number of clients in the queue";
-lang.statistics.averageNS="Average number of clients in service process";
-lang.statistics.averageN="Average number of clients in the system";
+lang.statistics.averageNS="N&uacute;mero promedio de clientes en servicio";
+lang.statistics.averageN="N&uacute;mero promedio de clientes en el sistema";
 lang.statistics.variationN="Variation of the number of clients in the system";
-lang.statistics.serviceLevel="Service level";
-lang.statistics.serviceLevelInfo1="of the clients have to wait for";
-lang.statistics.serviceLevelInfo2="time units maximum";
-lang.statistics.emptySystemProbability="Probability for an empty system";
-lang.statistics.waitingProbability="Waiting probability";
-lang.statistics.waitingProbabilityInfo="of the customers have to wait before being served";
+lang.statistics.serviceLevel="Nivel de servicio";
+lang.statistics.serviceLevelInfo1="de los clientes espera como m&aacute;ximo";
+lang.statistics.serviceLevelInfo2="unidades de tiempo";
+lang.statistics.emptySystemProbability="Probabilidad de sistema vac&iacute;o";
+lang.statistics.waitingProbability="Probabilidad de esperar";
+lang.statistics.waitingProbabilityInfo="de los clientes tiene que esperar antes de ser atendido";
 lang.statistics.blockingProbability="Blocking probability";
 lang.statistics.waitingCancelationProbability="Waiting cancelation probability";
 lang.statistics.ErlangCCompare1="For comparison without waiting cancelation and without waiting room restriction";
@@ -1161,41 +1161,22 @@ lang.text={};
 
 lang.text.start=`
 <p>
-With the help of queueing theory formulas, performance indicators like the average waiting time,
-the average queue length, the average cycle time, etc. of simple models can be calculated.
-The advantage of the formulas is that the results can be calculated directly (without a
-time-consuming simulation). However, the calculation possibilities are limited to relatively
-simple models or certain model properties must be deliberately neglected (and thus modeling
-errors have to be accepted) in order to be able to apply the formulas.
+Esta calculadora usa las f&oacute;rmulas de la <b>teor&iacute;a de colas</b> para obtener directamente las medidas de rendimiento de modelos sencillos:
+tiempo promedio de espera, longitud promedio de la cola, tiempo en el sistema, probabilidad de esperar, etc.
 </p>
-
 <p>
-The two best known formulas for computing the performance indicators of simple queueing models
-are the <b>Erlang-C formula</b> and the <b>Allen-Cunneen approximation formula</b>.
-The Erlang C formula assumes <b>exponentially</b> distributed inter-arrival times and service times.
-If this assumption is not fulfilled (which is very often the case, especially with regard to the
-service times), errors occur between the formula results and the real model.
-The Kingman and the Allen-Cunneen approximation formulas can in principle take into account
-<b>any probability distributions</b> for intermediate arrival times and service times;
-the durations are characterized here by mean values and coefficients of variation.
-However, the Allen-Cunneen formula is generally only an approximation formula, i.e. (slight)
-deviations between formula results and the real parameters are always to be expected.
-There are extensions for both models: The Erlang-C model can be extended to include impatient customers
-and a limitation on the waiting room size; the Allen-Cunneen model can be extended to include
-batch arrivals and service, as well as operator downtimes.
+<b>Modelos del curso:</b>
 </p>
-
+<ul>
+<li><b>M/M/1 y M/M/s</b> &rarr; <button class="btn btn-link p-0 align-baseline" onclick="showTab('ErlangCValues');">F&oacute;rmula de Erlang-C</button> (con s = 1 es M/M/1).</li>
+<li><b>M/G/1 y M/D/1</b> &rarr; <button class="btn btn-link p-0 align-baseline" onclick="showTab('PCValues');">F&oacute;rmula de Pollaczek-Khinchine</button> (con CV = 0 es M/D/1).</li>
+</ul>
 <p>
-Further explanations of the basic concepts of queueing theory as well as the analytical models considered can be found on the
-<button class="btn btn-link" onclick="showTab('QueueingTheory');">Queueing theory</button>
-page.
+En todos se ingresan directamente la <b>tasa de llegada &lambda;</b> y la <b>tasa de servicio &mu;</b> del enunciado. El bot&oacute;n <b>Resultados</b> muestra Po, Lq, L, Wq, W, Pw y U con unidades,
+verifica la estabilidad (&lambda; &lt; s&middot;&mu;) y, si se ingresan Cs y Cw, calcula el costo total.
 </p>
-
 <p>
-If more complex models and especially queueing networks, i.e. models with several process stations
-connected in series and/or in parallel or e.g. different customer types with different characteristics
-etc. are to be considered, this can be done by
-<button class="btn btn-link" onclick="showTab('Simulation');">Simulation</button>.
+Los dem&aacute;s modelos del men&uacute; (Erlang-B, Erlang-C extendida, Kingman, Allen-Cunneen) se mantienen como en la versi&oacute;n original.
 </p>
 `;
 
@@ -1256,72 +1237,54 @@ The performance indicators of the M/M/c/c model for the respective parameters ar
 
 lang.text.ErlangCDiagram=`
 <p>
-Select the "<b>Variable</b>" mode for a parameter. This is then varied within a specified range.
-The performance indicators of the M/M/c/c model for the respective parameters are output as a diagram. An explanation of the meaning of the input parameters can be found on the page
-<button class="btn btn-link" onclick="showTab('ErlangBValues');">Erlang-B formula individual values</button>.
+Elige la pesta&ntilde;a "<b>Variable</b>" en <b>un</b> dato e indica <b>Desde</b>, <b>Paso</b> y <b>Hasta</b>. La app dibuja c&oacute;mo cambian Wq, W, Lq, L, U, Pw y Po del modelo M/M/s.
 </p>
 `;
 
 lang.text.ErlangCValues=`
 <p>
-The Erlang-C formula was established in the early 20th century by the Danish mathematician <a href="https://en.wikipedia.org/wiki/Agner_Krarup_Erlang" target="_blank">Agner Krarup Erlang</a>,
-to optimize the performance measurement of telephone switching, which was still done manually at the time.
+La f&oacute;rmula de Erlang-C fue desarrollada a inicios del siglo XX por el matem&aacute;tico dan&eacute;s <a href="https://es.wikipedia.org/wiki/Agner_Krarup_Erlang" target="_blank">Agner Krarup Erlang</a>
+para dimensionar centrales telef&oacute;nicas.
 </p>
 <p>
-In the Erlang model, it is assumed that the inter-arrival times of the customers, the service times and also the waiting time tolerances of the customers are exponentially distributed.
-It is also assumed that the system is in steady state.
+El modelo supone llegadas Poisson (tiempos entre llegadas exponenciales), tiempos de servicio exponenciales, una sola fila, disciplina FIFO, poblaci&oacute;n y cola infinitas, y sistema en estado estable.
+Con <b>s = 1</b> servidor es el modelo <b>M/M/1</b>; con <b>s &gt; 1</b> es el modelo <b>M/M/s</b>.
 </p>
 <p>
-To calculate the performance indicators of the queueing system, only the arrival rate, the service rate and the number of parallel operators have to be specified.
-The output is updated automatically when the parameters are changed.
-</p>
-<p>
-(The <a href="./info/ProofOfTheErlangCFormula.pdf" target="_blank">proof of the Erlang C formula (pdf)</a> is also available as a document.)
+Solo hay que ingresar la <b>tasa de llegada &lambda;</b>, la <b>tasa de servicio &mu;</b> y el <b>n&uacute;mero de servidores s</b>. Opcionalmente, los costos <b>Cs</b> y <b>Cw</b> para calcular el costo total.
+Los resultados se actualizan solos al cambiar un dato. Presiona el bot&oacute;n <b>Resultados</b> para verlos.
 </p>
 `;
 
 lang.text.ErlangCValues2=`
 <p>
-The Erlang-C formula was established in the early 20th century by the Danish mathematician <a href="https://en.wikipedia.org/wiki/Agner_Krarup_Erlang" target="_blank">Agner Krarup Erlang</a>,
-to optimize the performance measurement of telephone switching, which was still done manually at the time.
-</p>
-<p>
-In the Erlang model, it is assumed that the inter-arrival times of the customers, the service times and also the waiting time tolerances of the customers are exponentially distributed.
-It is also assumed that the system is in steady state.
-</p>
-<p>
-Based on an arrival rate and an service rate, this page can be used to calculate the minimum number of operators required to ensure that a specified service level is reached.
-The output is updated automatically when the parameters are changed.
+Con la tasa de llegada &lambda; y la tasa de servicio &mu;, esta p&aacute;gina calcula el <b>n&uacute;mero m&iacute;nimo de servidores</b> necesario para que una proporci&oacute;n dada de clientes espere como m&aacute;ximo un tiempo t (nivel de servicio).
+Los resultados se actualizan solos al cambiar un dato.
 </p>
 `;
 
 lang.text.ErlangCValuesLimitations=`
 <p class="card-text">
-The following frequently important properties cannot be mapped by the Erlang-C formula:
+La f&oacute;rmula de Erlang-C no puede representar:
 <ul>
-    <li>Other inter-arrival and service time distributions instead of the exponential distribution. (&rarr; Allen-Cunneen approximation formula)</li>
-    <li>Impatience of the customers (&rarr; extended Erlang-C formula)</li>
-    <li>Retry after a waiting cancelation (&rarr; Simulation)</li>
-    <li>Forwarding after a service process (&rarr; Simulation)</li>
-    <li>Different customer and/or operator types (&rarr; Simulation)</li>
-    <li>Queueing networks (&rarr; Simulation)</li>
+    <li>Tiempos entre llegadas o de servicio no exponenciales (&rarr; Pollaczek-Khinchine para 1 servidor, o Allen-Cunneen)</li>
+    <li>Clientes impacientes o sala de espera limitada (&rarr; Erlang-C extendida)</li>
+    <li>Poblaci&oacute;n finita de clientes</li>
+    <li>Distintos tipos de clientes o servidores, prioridades o redes de colas (&rarr; Simulaci&oacute;n)</li>
 </ul>
 </p>
 `;
 
 lang.text.ErlangCTable=`
 <p>
-Select the "<b>Variable</b>" mode for a parameter. This is then varied within a specified range.
-The performance indicators of the M/M/c model for the respective parameters are output as a table. An explanation of the meaning of the input parameters can be found on the page
-<button class="btn btn-link" onclick="showTab('ErlangCValues');">Erlang-C formula individual values</button>.
+Elige la pesta&ntilde;a "<b>Variable</b>" en <b>un</b> dato e indica <b>Desde</b>, <b>Paso</b> y <b>Hasta</b>. La app calcula las medidas del modelo M/M/s para cada valor y las muestra en una tabla
+(con la columna &iquest;Estable? y, si llenas Cs y Cw, el costo total con el m&iacute;nimo marcado).
 </p>
 `;
 
 lang.text.ErlangCDiagram=`
 <p>
-Select the "<b>Variable</b>" mode for a parameter. This is then varied within a specified range.
-The performance indicators of the M/M/c model for the respective parameters are output as a diagram. An explanation of the meaning of the input parameters can be found on the page
-<button class="btn btn-link" onclick="showTab('ErlangCValues');">Erlang-C formula individual values</button>.
+Elige la pesta&ntilde;a "<b>Variable</b>" en <b>un</b> dato e indica <b>Desde</b>, <b>Paso</b> y <b>Hasta</b>. La app dibuja c&oacute;mo cambian Wq, W, Lq, L, U, Pw y Po del modelo M/M/s.
 </p>
 `;
 
@@ -1372,45 +1335,38 @@ An explanation of the meaning of the input parameters can be found on the page
 
 lang.text.PCValues=`
 <p>
-When using the <button class="btn btn-link" onclick="showTab('ErlangCValues');">Erlang C formula</button>, the exponential distribution is automatically set for the inter-arrival and service times.
-With the exponential distribution, only the expected value can be set. The coefficient of variation is always 1.
-In the Pollaczek-Chintschin formula, a specific distribution is no longer specified for the service times.
-Only the <b>expected value</b> and the <b>coefficient of variation</b> have to be set, i.e. the Pollaczek-Chintschin formula offers more freedom here.
-However, the disadvantage is it can only be used for <b>c=1</b> operator. If results for &gt;1 operators are needed, the
-<button class="btn btn-link" onclick="showTab('ACValues');">Allen-Cunneen approximation formula</button> has to be used,
-which, however, does not provide exact results, but only approximate values.
+La f&oacute;rmula de Pollaczek-Khinchine sirve para <b>un servidor</b> con llegadas Poisson y <b>cualquier distribuci&oacute;n del tiempo de servicio</b>; solo se necesitan la media y el coeficiente de variaci&oacute;n CV = &sigma; / media.
+</p>
+<p>
+<b>M/G/1</b>: se ingresa el CV del enunciado (por ejemplo &sigma; = 2 min y media = 5 min &rarr; CV = 2/5).
+<b>M/D/1</b>: servicio constante &rarr; <b>CV = 0</b>. Con CV = 1 se obtiene el mismo resultado que M/M/1.
+</p>
+<p>
+Lq = (&lambda;&sup2;&sigma;&sup2; + &rho;&sup2;) / (2(1 &minus; &rho;)). Para m&aacute;s de un servidor hay que usar Erlang-C (si es exponencial) o la aproximaci&oacute;n de Allen-Cunneen.
 </p>
 `;
 
 lang.text.PCValuesLimitations=`
 <p class="card-text">
-The following frequently important properties cannot be mapped by the extended Erlang-C formula:
+La f&oacute;rmula de Pollaczek-Khinchine no puede representar:
 <ul>
-    <li>Other inter-arrival distributions instead of the exponential distribution. (&rarr; Allen-Cunneen approximation formula)</li>
-    <li>Operator count values larger than 1 (&rarr; Allen-Cunneen approximation formula)</li>
-    <li>Retry after a waiting cancelation (&rarr; Simulation)</li>
-    <li>Forwarding after a service process (&rarr; Simulation)</li>
-    <li>Different customer and/or operator types (&rarr; Simulation)</li>
-    <li>Queueing networks (&rarr; Simulation)</li>
+    <li>Llegadas no Poisson (&rarr; aproximaci&oacute;n de Kingman)</li>
+    <li>M&aacute;s de un servidor (&rarr; aproximaci&oacute;n de Allen-Cunneen)</li>
+    <li>Poblaci&oacute;n finita, prioridades o redes de colas (&rarr; Simulaci&oacute;n)</li>
 </ul>
 </p>
 `;
 
 lang.text.PCTable=`
 <p>
-Select the "<b>Variable</b>" mode for a parameter. This is then varied within a specified range.
-The performance indicators of the M/G/1 model for the respective parameters are output as a table.
-An explanation of the meaning of the input parameters can be found on the page
-<button class="btn btn-link" onclick="showTab('PCValues');">Pollaczek-Chintschin formula individual values</button>.
+Elige la pesta&ntilde;a "<b>Variable</b>" en <b>un</b> dato e indica <b>Desde</b>, <b>Paso</b> y <b>Hasta</b>. La app calcula las medidas del modelo M/G/1 (o M/D/1 con CV = 0) para cada valor.
+Sirve tambi&eacute;n para <b>buscar</b> una inc&oacute;gnita: por ejemplo, variar &mu; hasta que Lq cumpla la meta.
 </p>
 `;
 
 lang.text.PCDiagram=`
 <p>
-Select the "<b>Variable</b>" mode for a parameter. This is then varied within a specified range.
-The performance indicators of the M/G/1 model for the respective parameters are output as a diagram.
-An explanation of the meaning of the input parameters can be found on the page
-<button class="btn btn-link" onclick="showTab('PCValues');">Pollaczek-Chintschin formula individual values</button>.
+Elige la pesta&ntilde;a "<b>Variable</b>" en <b>un</b> dato e indica <b>Desde</b>, <b>Paso</b> y <b>Hasta</b>. La app dibuja c&oacute;mo cambian Wq, W, Lq, L, U y Po del modelo M/G/1.
 </p>
 `;
 

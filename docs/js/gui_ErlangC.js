@@ -19,7 +19,7 @@ export {tilesErlangC, tilesErlangC2, calcErlangC};
 import {TilesBuilder, Table} from './tools_gui.js';
 import {MMcZustandsP, ErlangC, ErlangC_P1} from './Erlang.js';
 import {language} from './Language.js';
-import {notacionInge} from './tools.js';
+import {notacionInge, estabilidad, marcarMinimos} from './tools.js';
 
 /**
  * Input tiles for the Erlang C formula
@@ -32,8 +32,8 @@ tilesErlangC.add(
   "&lambda;",
   "EI",
   60,
-  5,
-  80,
+  1,
+  65,
   language.model.invalidPositiveFloat,
   language.model.invalidPositiveFloat,
   language.model.inputArrivalRateInfo1,
@@ -57,7 +57,7 @@ tilesErlangC.add(
 
 tilesErlangC.add(
   language.model.inputNumberOfOperators,
-  "c",
+  "s",
   "c",
   1,
   1,
@@ -73,7 +73,7 @@ tilesErlangC.add(
   language.model.inputServiceLevel,
   "t",
   "t",
-  20,
+  "",
   1,
   0,
   language.model.invalidNotNegativeFloat,
@@ -82,6 +82,39 @@ tilesErlangC.add(
   language.model.inputServiceLevelInfo2,
   "NotNegativeFloat",
   true,
+);
+
+/* Mejora: costos opcionales */
+tilesErlangC.add(
+  "Costo por servidor (opcional)",
+  "Cs",
+  "Cs",
+  "",
+  1,
+  "",
+  language.model.invalidNotNegativeFloat,
+  language.model.invalidNotNegativeFloat,
+  "Costo de un servidor por unidad de tiempo (en la misma unidad de tiempo que &lambda; y &mu;, por ejemplo $ por hora). Si se llenan Cs y Cw se calcula el costo total.",
+  "",
+  "NotNegativeFloat",
+  true,
+  false
+);
+
+tilesErlangC.add(
+  "Costo de espera por cliente (opcional)",
+  "Cw",
+  "Cw",
+  "",
+  1,
+  "",
+  language.model.invalidNotNegativeFloat,
+  language.model.invalidNotNegativeFloat,
+  "Costo de tener un cliente esperando por unidad de tiempo (por ejemplo $ por hora). CT = s&middot;Cs + L&middot;Cw (y tambi&eacute;n con Lq).",
+  "",
+  "NotNegativeFloat",
+  true,
+  false
 );
 
 tilesErlangC2.add(
@@ -222,15 +255,22 @@ function calcErlangCTable(mode) {
   table.addHeading('&mu;','Tasa de servicio (clientes por unidad de tiempo)');
   table.addHeading('s','N&uacute;mero de servidores');
   table.addHeading('t','Tiempo l&iacute;mite para P(W&le;t)');
+  table.addHeading('&iquest;Estable?','Condici&oacute;n de estabilidad &lambda; &lt; s&middot;&mu;');
   table.addHeading('&rho;','Intensidad de tr&aacute;fico &rho; = &lambda;/&mu;');
   table.addHeading('U','Factor de utilizaci&oacute;n U = &lambda;/(s&middot;&mu;)');
   table.addHeading('Po','Probabilidad de que el sistema est&eacute; vac&iacute;o');
-  table.addHeading('Lq','N&uacute;mero promedio de clientes en la cola');
-  table.addHeading('L','N&uacute;mero promedio de clientes en el sistema');
-  table.addHeading('Wq','Tiempo promedio de espera en la cola');
-  table.addHeading('W','Tiempo promedio en el sistema');
+  table.addHeading('Lq','N&uacute;mero promedio de clientes en la cola (clientes)');
+  table.addHeading('L','N&uacute;mero promedio de clientes en el sistema (clientes)');
+  table.addHeading('Wq','Tiempo promedio de espera en la cola (en la unidad de tiempo de &lambda; y &mu;: si &lambda; es por hora, en horas)');
+  table.addHeading('W','Tiempo promedio en el sistema (en la unidad de tiempo de &lambda; y &mu;)');
   table.addHeading('Pw','Probabilidad de que el cliente tenga que esperar');
   table.addHeading('P(W&le;t)','Probabilidad de esperar como m&aacute;ximo t');
+  const conCostos=(input[4]!=null && input[5]!=null && typeof(input[4])!='object' && typeof(input[5])!='object');
+  if (conCostos) {
+    table.addHeading('CT (con L)','Costo total CT = s&middot;Cs + L&middot;Cw (costo de espera de los clientes en el sistema)');
+    table.addHeading('CT (con Lq)','Costo total CT = s&middot;Cs + Lq&middot;Cw (costo de espera solo de los clientes en la cola)');
+  }
+  const costos=[];
 
   table.calc(input,function(table,input) {
     const data=calcErlangC(ratesToTimes(input));
@@ -238,6 +278,7 @@ function calcErlangCTable(mode) {
     table.addCol(1/data.ES);
     table.addCol(data.c);
     table.addCol(data.t);
+    table.addCol(estabilidad(1/data.EI,data.c/data.ES));
     table.addCol(data.a);
     table.addCol(data.rho);
     if (data.rho<1) {
@@ -248,8 +289,16 @@ function calcErlangCTable(mode) {
       table.addCol(data.EV);
       table.addCol(data.PWgt0);
       table.addCol(data.PWlet);
+      if (conCostos) {
+        const ctL=data.c*input[4]+data.EN*input[5];
+        const ctLq=data.c*input[4]+data.ENQ*input[5];
+        table.addCol(ctL);
+        table.addCol(ctLq);
+        costos.push({fila: table.rows.length, ctL: ctL, ctLq: ctLq, col: 14});
+      }
     }
   });
+  if (conCostos) marcarMinimos(table,costos);
 
   return table;
 }
@@ -326,7 +375,7 @@ function updateErlangCValues() {
     botones+="</p>";
   }
 
-  document.getElementById('ErlangCValues_results').innerHTML=notacionInge(data,'MMs')+botones;
+  document.getElementById('ErlangCValues_results').innerHTML=notacionInge(data,'MMs',{Cs: input[4], Cw: input[5]})+botones;
 }
 
 /**
@@ -419,13 +468,13 @@ function updateErlangCDiagram() {
   }
 
   const ySetup=[
-    {columnIndex: 9, color: 'red', mode: 'time'}, /* Wq */
-    {columnIndex: 10, color: 'green', mode: 'time'}, /* W */
-    {columnIndex: 7, color: 'orange', mode: 'number'}, /* Lq */
-    {columnIndex: 8, color: 'blue', mode: 'number'}, /* L */
-    {columnIndex: 5, color: 'gray', mode: 'percent'}, /* U */
-    {columnIndex: 11, color: 'black', mode: 'percent'}, /* Pw */
-    {columnIndex: 6, color: 'lightgray', mode: 'percent'} /* Po */
+    {columnIndex: 10, color: 'red', mode: 'time'}, /* Wq */
+    {columnIndex: 11, color: 'green', mode: 'time'}, /* W */
+    {columnIndex: 8, color: 'orange', mode: 'number'}, /* Lq */
+    {columnIndex: 9, color: 'blue', mode: 'number'}, /* L */
+    {columnIndex: 6, color: 'gray', mode: 'percent'}, /* U */
+    {columnIndex: 12, color: 'black', mode: 'percent'}, /* Pw */
+    {columnIndex: 7, color: 'lightgray', mode: 'percent'} /* Po */
   ];
 
   table.diagram('ErlangCDiagram_results',table.xValuesCol,xAxisTitle,ySetup);
