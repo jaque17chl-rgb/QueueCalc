@@ -337,8 +337,22 @@ if (results!=null) {
 
 if (results!=null) {
   let table, tbody;
-  [table,tbody]=buildTableElement(tableArea,[labelHTML.x,labelHTML.y],results.length>100);
-  for (let row of results) addRow(tbody,[row[0].toLocaleString(),(row[1]*100).toLocaleString(undefined,{minimumFractionDigits: 3})+"%"]);
+  /* Mejora: para P(N=n) y P(NQ=n) se agregan las probabilidades acumuladas P(N<=n) y P(N>=n) */
+  const acumulada=(labelPlain.y=="P(N=n)" || labelPlain.y=="P(NQ=n)");
+  const pct=x=>(x*100).toLocaleString(undefined,{minimumFractionDigits: 3, maximumFractionDigits: 3})+"%";
+  if (acumulada) {
+    const v=(labelPlain.y=="P(N=n)")?"N":"N<sub>Q</sub>";
+    [table,tbody]=buildTableElement(tableArea,[labelHTML.x,labelHTML.y,"P("+v+"&le;n)","P("+v+"&ge;n)"],results.length>100);
+    let suma=0;
+    for (let row of results) {
+      const mayorIgual=Math.max(0,1-suma);
+      suma+=row[1];
+      addRow(tbody,[row[0].toLocaleString(),pct(row[1]),pct(Math.min(1,suma)),pct(mayorIgual)]);
+    }
+  } else {
+    [table,tbody]=buildTableElement(tableArea,[labelHTML.x,labelHTML.y],results.length>100);
+    for (let row of results) addRow(tbody,[row[0].toLocaleString(),(row[1]*100).toLocaleString(undefined,{minimumFractionDigits: 3})+"%"]);
+  }
 }
 
 /* Buttons */
