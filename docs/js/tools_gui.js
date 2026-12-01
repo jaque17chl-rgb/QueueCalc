@@ -841,7 +841,7 @@ class TilesBuilder {
       }
     }
     const settingsArray=[];
-    settings.forEach((value,key)=>settingsArray.push(key+"="+value.toLocaleString()));
+    settings.forEach((value,key)=>{if (value!=null) settingsArray.push(key+"="+value.toLocaleString());}); /* Correccion: campo opcional vacio (ej. t) no debe detener el calculo */
 
     /* Get current menu item number */
     const currentItemA=document.getElementsByClassName("dropdown-item active");
